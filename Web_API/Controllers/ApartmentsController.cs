@@ -1,5 +1,5 @@
 using BLL;
-using Entities;
+using DTO;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Web_API.Controllers
@@ -8,10 +8,10 @@ namespace Web_API.Controllers
     [ApiController]
     public class ApartmentsController : ControllerBase
     {
-        private readonly ApartmentBL bl = new ApartmentBL();
-
+  
+        private ApartmentBL bl = new ApartmentBL();
         [HttpGet]
-        public ActionResult<List<Apartment>> GetAll()
+        public ActionResult<List<ApartmentDto>> GetAll()
         {
             try
             {
@@ -24,11 +24,11 @@ namespace Web_API.Controllers
         }
 
         [HttpGet("{id}")]
-        public ActionResult<Apartment> GetById(int id)
+        public ActionResult<ApartmentDto> GetById(int id)
         {
             try
             {
-                Apartment? apartment = bl.GetById(id);
+                ApartmentDto? apartment = bl.GetById(id);
                 if (apartment == null)
                     return NotFound();
                 return Ok(apartment);
@@ -40,7 +40,7 @@ namespace Web_API.Controllers
         }
 
         [HttpPost]
-        public ActionResult<Apartment> Add([FromBody] Apartment apartment)
+        public ActionResult<ApartmentDto> Add([FromBody] ApartmentDto apartment)
         {
             try
             {
@@ -54,7 +54,7 @@ namespace Web_API.Controllers
         }
 
         [HttpPut("{id}")]
-        public IActionResult Update(int id, [FromBody] Apartment apartment)
+        public IActionResult Update(int id, [FromBody] ApartmentDto apartment)
         {
             if (id != apartment.Id)
                 return BadRequest("The id in the URL does not match the id in the body");

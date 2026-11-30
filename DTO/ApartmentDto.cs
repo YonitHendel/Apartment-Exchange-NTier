@@ -1,4 +1,4 @@
-﻿namespace DTO.ClassDTO
+﻿namespace DTO
 {
     public class ApartmentDto
     {

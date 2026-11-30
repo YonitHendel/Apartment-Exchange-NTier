@@ -11,7 +11,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DAL", "DAL\DAL.csproj", "{5
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Entities", "Entities\Entities.csproj", "{E2818122-9BC0-488E-A2A3-BEB254A3BBC2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DTO", "DTO\DTO.csproj", "{A6DA5891-3254-4F3F-AF49-1A9D55CA0EFD}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DTO", "DTO\DTO.csproj", "{A6DA5891-3254-4F3F-AF49-1A9D55CA0EFD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApartmentExchange.Wpf", "ApartmentExchange.Wpf\ApartmentExchange.Wpf.csproj", "{4ADD6D72-A155-495F-A65E-9B448C056F77}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -39,6 +41,10 @@ Global
 		{A6DA5891-3254-4F3F-AF49-1A9D55CA0EFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A6DA5891-3254-4F3F-AF49-1A9D55CA0EFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A6DA5891-3254-4F3F-AF49-1A9D55CA0EFD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4ADD6D72-A155-495F-A65E-9B448C056F77}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4ADD6D72-A155-495F-A65E-9B448C056F77}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4ADD6D72-A155-495F-A65E-9B448C056F77}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4ADD6D72-A155-495F-A65E-9B448C056F77}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

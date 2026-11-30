@@ -1,0 +1,44 @@
+﻿<Window x:Class="ApartmentExchange.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ApartmentExchange.Wpf"
+        mc:Ignorable="d"
+       Title="הוספת דירה"
+Width="480"
+SizeToContent="Height"
+ResizeMode="NoResize"
+WindowStartupLocation="CenterScreen"
+FlowDirection="RightToLeft"
+Background="#F4F6F9"
+FontSize="15">
+    <Border Margin="24" Background="White" CornerRadius="12">
+        <StackPanel>
+            <Border Background="#0F6E56" CornerRadius="12,12,0,0" Padding="20,14">
+                <TextBlock Text="הוספת דירה" FontSize="24" FontWeight="Bold" Foreground="White" />
+            </Border>
+
+            <StackPanel Margin="24">
+                <Label Content="עיר" />
+                <TextBox x:Name="CityBox" Padding="8" Margin="0,0,0,12" BorderBrush="#9FE1CB" />
+
+                <Label Content="רחוב" />
+                <TextBox x:Name="StreetBox" Padding="8" Margin="0,0,0,12" BorderBrush="#9FE1CB" />
+
+                <Label Content="תיאור (רשות)" />
+                <TextBox x:Name="DetailsBox" Height="80" Padding="8"
+                     AcceptsReturn="True" TextWrapping="Wrap" BorderBrush="#9FE1CB" />
+
+                <TextBlock x:Name="StatusText" Margin="0,12,0,12" MinHeight="22" TextWrapping="Wrap" />
+
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="הוספה" Click="Add_Click" Padding="20,8" Margin="0,0,10,0"
+                        Background="#0F6E56" Foreground="White" BorderBrush="#0F6E56" />
+                    <Button Content="הצגת כל הדירות" Click="ShowList_Click" Padding="16,8"
+                        Background="White" Foreground="#0F6E56" BorderBrush="#0F6E56" />
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

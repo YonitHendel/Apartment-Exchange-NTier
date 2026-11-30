@@ -1,35 +1,57 @@
+using AutoMapper;
 using DAL;
+using DTO;
 using Entities;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace BLL
 {
     public class ApartmentBL
     {
-        private readonly ApartmentDAL dal = new ApartmentDAL();
+        private ApartmentDAL _dal = new();
 
-        public List<Apartment> GetAll()
+        private IMapper _mapper = new MapperConfiguration(cfg =>
         {
-            return dal.GetAll();
+            cfg.AddProfile<ApartmentProfile>();
+        }, NullLoggerFactory.Instance).CreateMapper();
+
+        public List<ApartmentDto> GetAll()
+        {
+            return _mapper.Map<List<ApartmentDto>>(_dal.GetAll());
         }
 
-        public Apartment? GetById(int id)
+        public ApartmentDto? GetById(int id)
         {
-            return dal.GetById(id);
+            var apartment = _dal.GetById(id);
+
+            return apartment is null
+                ? null
+                : _mapper.Map<ApartmentDto>(apartment);
         }
 
-        public void Add(Apartment apartment)
+        public ApartmentDto? Add(ApartmentDto dto)
         {
-            dal.Add(apartment);
+            if (string.IsNullOrWhiteSpace(dto.City))
+                return null;
+
+            var apartment = _mapper.Map<Apartment>(dto);
+            apartment.Id = 0;
+            _dal.Add(apartment);
+
+            return _mapper.Map<ApartmentDto>(apartment);
         }
 
-        public bool Update(Apartment apartment)
+        public bool Update(ApartmentDto dto)
         {
-            return dal.Update(apartment);
+            if (string.IsNullOrWhiteSpace(dto.City))
+                return false;
+
+            return _dal.Update(_mapper.Map<Apartment>(dto));
         }
 
         public bool Delete(int id)
         {
-            return dal.Delete(id);
+            return _dal.Delete(id);
         }
     }
 }
