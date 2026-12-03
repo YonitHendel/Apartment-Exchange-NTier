@@ -9,13 +9,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Page Remove="ApartmentListWindow.xaml" />
+    <ProjectReference Include="..\DTO\DTO.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="ApartmentListWindow.xaml">
+    <Page Update="ApartmentListWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
-    </None>
+    </Page>
   </ItemGroup>
 
 </Project>

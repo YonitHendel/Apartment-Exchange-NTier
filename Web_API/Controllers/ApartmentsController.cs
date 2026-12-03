@@ -44,8 +44,10 @@ namespace Web_API.Controllers
         {
             try
             {
-                bl.Add(apartment);
-                return CreatedAtAction(nameof(GetById), new { id = apartment.Id }, apartment);
+                var created = bl.Add(apartment);
+                if (created == null)
+                    return BadRequest("City is required");
+                return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
             }
             catch (Exception ex)
             {
